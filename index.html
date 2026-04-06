@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吉間哲星｜暮らしと仕事を整える星読み</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1e1824;
+      --bg2:       #2a2232;
+      --bg3:       #302833;
+      --gold:      #c9a96e;
+      --gold-lt:   #e8d5b0;
+      --cream:     #f5f0e8;
+      --text:      #d4c8bc;
+      --text-dim:  #9a8a80;
+      --accent:    #8b6f9e;
+      --accent2:   #6b4f82;
+      --border:    rgba(201,169,110,0.25);
+      --shadow:    0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Serif JP', serif;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    a { color: var(--gold); text-decoration: none; transition: opacity .2s; }
+    a:hover { opacity: .75; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ─── Header ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(30,24,36,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gold-lt);
+      letter-spacing: .15em;
+    }
+    .logo span { font-size: .75rem; color: var(--text-dim); display: block; letter-spacing: .2em; font-family: 'Noto Sans JP', sans-serif; }
+
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a {
+      font-size: .82rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      letter-spacing: .12em;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    nav a:hover { color: var(--gold); border-color: var(--gold); opacity: 1; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: #1e1824 !important;
+      padding: 8px 20px !important;
+      border-radius: 3px;
+      border: none !important;
+      font-weight: 500;
+    }
+    .nav-cta:hover { background: var(--gold-lt); opacity: 1 !important; }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 30% 40%, rgba(139,111,158,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 75% 65%, rgba(201,169,110,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Star field */
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d, 3s) infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .15; } to { opacity: .8; } }
+
+    .hero-inner { position: relative; max-width: 720px; }
+
+    .hero-eyebrow {
+      font-size: .78rem;
+      letter-spacing: .35em;
+      color: var(--gold);
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold);
+      opacity: .5;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.45;
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+    .hero h1 strong { font-weight: 700; color: var(--gold-lt); }
+
+    .hero-sub {
+      font-size: .95rem;
+      color: var(--text-dim);
+      letter-spacing: .08em;
+      margin-bottom: 48px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 3px;
+      font-size: .88rem;
+      letter-spacing: .18em;
+      font-family: 'Noto Sans JP', sans-serif;
+      transition: all .25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #1e1824;
+      font-weight: 500;
+      border: 1px solid var(--gold);
+    }
+    .btn-primary:hover { background: var(--gold-lt); border-color: var(--gold-lt); opacity: 1; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--gold); opacity: 1; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      font-size: .72rem;
+      letter-spacing: .25em;
+      color: var(--text-dim);
+      font-family: 'Noto Sans JP', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDown 1.8s infinite;
+    }
+    @keyframes scrollDown { 0%,100% { opacity: .4; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.15); } }
+
+    /* ─── Section base ─── */
+    section { padding: 96px 24px; }
+
+    .section-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .35em;
+      color: var(--gold);
+      font-family: 'Noto Sans JP', sans-serif;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 300;
+      color: var(--cream);
+      text-align: center;
+      letter-spacing: .1em;
+      margin-bottom: 48px;
+    }
+    .section-title span { color: var(--gold); font-weight: 500; }
+
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 48px;
+      opacity: .6;
+    }
+
+    /* ─── About ─── */
+    .about { background: var(--bg2); }
+
+    .about-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-placeholder img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .about-img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,24,36,.5) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .about-img-border {
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .about-text h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 8px;
+      letter-spacing: .1em;
+    }
+    .about-text .name-ruby {
+      font-size: .78rem;
+      color: var(--text-dim);
+      letter-spacing: .2em;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 24px;
+    }
+    .about-text p {
+      font-size: .92rem;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 2;
+    }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .tag {
+      padding: 4px 14px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: .75rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--gold);
+      letter-spacing: .1em;
+    }
+
+    /* ─── Services ─── */
+    .services { background: var(--bg); }
+    .services-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold);
+    }
+
+    .service-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .service-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .service-card:hover .service-thumb img { transform: scale(1.05); }
+
+    .service-body { padding: 28px 24px 32px; }
+
+    .service-icon { font-size: 2.4rem; margin-bottom: 20px; }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 12px;
+      letter-spacing: .1em;
+    }
+    .service-card p {
+      font-size: .83rem;
+      color: var(--text-dim);
+      line-height: 1.9;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+    }
+    .service-card .service-price {
+      margin-top: 20px;
+      font-size: .88rem;
+      color: var(--gold);
+      letter-spacing: .05em;
+    }
+
+    /* ─── Blog ─── */
+    .blog { background: var(--bg2); }
+    .blog-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .blog-card {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform .25s, border-color .25s;
+      cursor: pointer;
+    }
+    .blog-card:hover { transform: translateY(-4px); border-color: var(--border); }
+
+    .blog-thumb {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--bg3), var(--accent2));
+      overflow: hidden;
+    }
+    .blog-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .blog-card:hover .blog-thumb img { transform: scale(1.05); }
+    .blog-body { padding: 20px; }
+    .blog-cat {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      color: var(--gold);
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 8px;
+    }
+    .blog-card h3 {
+      font-size: .9rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+      letter-spacing: .05em;
+      line-height: 1.6;
+    }
+    .blog-date {
+      font-size: .72rem;
+      color: var(--text-dim);
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* ─── CTA Banner ─── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--accent2) 0%, #4a2d6e 50%, var(--accent2) 100%);
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '☽ ✦ ☾';
+      position: absolute;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      color: rgba(201,169,110,0.3);
+      letter-spacing: 16px;
+    }
+    .cta-banner h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--cream);
+      font-weight: 300;
+      margin-bottom: 12px;
+      letter-spacing: .1em;
+    }
+    .cta-banner p {
+      font-size: .9rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 36px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: #140f1a;
+      padding: 60px 24px 32px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-size: 1.1rem;
+      color: var(--gold-lt);
+      letter-spacing: .2em;
+      margin-bottom: 4px;
+    }
+    .footer-tagline {
+      font-size: .75rem;
+      color: var(--text-dim);
+      font-family: 'Noto Sans JP', sans-serif;
+      letter-spacing: .15em;
+      margin-bottom: 32px;
+    }
+
+    .footer-nav { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
+    .footer-nav a {
+      font-size: .78rem;
+      color: var(--text-dim);
+      font-family: 'Noto Sans JP', sans-serif;
+      letter-spacing: .1em;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+
+    .footer-sns { display: flex; justify-content: center; gap: 16px; margin-bottom: 40px; }
+    .sns-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      color: var(--text-dim);
+      transition: border-color .2s, color .2s;
+    }
+    .sns-icon:hover { border-color: var(--gold); color: var(--gold); opacity: 1; }
+
+    .footer-copy {
+      font-size: .72rem;
+      color: var(--text-dim);
+      font-family: 'Noto Sans JP', sans-serif;
+      letter-spacing: .1em;
+    }
+
+    /* ─── Chatbot ─── */
+    #chat-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(139,111,158,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    #chat-btn:hover { transform: scale(1.08); box-shadow: 0 6px 32px rgba(139,111,158,0.7); }
+
+    #chat-badge {
+      position: absolute;
+      top: -2px; right: -2px;
+      width: 18px; height: 18px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      font-size: .6rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: #1e1824;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    #chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      z-index: 999;
+      width: 360px;
+      max-height: 560px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.9) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s;
+      transform-origin: bottom right;
+    }
+    #chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--accent2), #3d2260);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .chat-header-info h4 {
+      font-size: .88rem;
+      color: var(--cream);
+      font-weight: 500;
+      letter-spacing: .08em;
+    }
+    .chat-status {
+      font-size: .7rem;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Noto Sans JP', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chat-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: #5fcf7a;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .chat-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 4px;
+      transition: color .2s;
+    }
+    .chat-close:hover { color: #fff; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-track { background: transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .msg {
+      max-width: 82%;
+      animation: fadeIn .25s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; }
+
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: .83rem;
+      line-height: 1.7;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+    }
+    .msg.bot .msg-bubble {
+      background: var(--bg3);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .msg.user .msg-bubble {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-time {
+      font-size: .65rem;
+      color: var(--text-dim);
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-top: 4px;
+      padding: 0 2px;
+    }
+    .msg.user .msg-time { text-align: right; }
+
+    /* Quick replies */
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .quick-reply {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: .75rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .quick-reply:hover { background: rgba(201,169,110,0.1); border-color: var(--gold); }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg3);
+      border-radius: 12px;
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .typing-indicator span {
+      width: 6px; height: 6px;
+      background: var(--text-dim);
+      border-radius: 50%;
+      animation: bounce .8s infinite;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: .15s; }
+    .typing-indicator span:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce { 0%,80%,100% { transform: scale(0.7); opacity:.5; } 40% { transform: scale(1); opacity:1; } }
+
+    .chat-footer {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #chat-input {
+      flex: 1;
+      background: var(--bg3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 10px 16px;
+      color: var(--text);
+      font-size: .83rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+    }
+    #chat-input:focus { border-color: var(--accent); }
+    #chat-input::placeholder { color: var(--text-dim); }
+
+    #chat-send {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      transition: transform .2s, opacity .2s;
+      flex-shrink: 0;
+    }
+    #chat-send:hover { transform: scale(1.08); }
+    #chat-send:disabled { opacity: .4; cursor: default; transform: none; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      header { padding: 0 16px; }
+      nav { gap: 16px; }
+      nav a:not(.nav-cta) { display: none; }
+
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-img-wrap { max-width: 280px; margin: 0 auto; }
+
+      .services-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+      .blog-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+
+      #chat-window { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
+      #chat-btn { right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Header ─── -->
+  <header>
+    <div class="logo">
+      吉間哲星
+      <span>KICHIMA TESSEI</span>
+    </div>
+    <nav>
+      <a href="#about">プロフィール</a>
+      <a href="#services">サービス</a>
+      <a href="#blog">ブログ</a>
+      <a href="contact.html" class="nav-cta btn">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero">
+    <div class="stars" id="stars"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">暮らしを整える星読み</p>
+      <h1>
+        挫折をさせない<br />
+        <strong>星読み</strong>
+      </h1>
+      <p class="hero-sub">星で、暮らしとキャリアを整える。迷いの多い時代に、"自分の軸"を取り戻す。</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn btn-primary">サービスを見る</a>
+        <a href="#about" class="btn btn-secondary">プロフィール</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── About ─── -->
+  <section class="about" id="about">
+    <p class="section-eyebrow">PROFILE</p>
+    <h2 class="section-title">占星術師について</h2>
+    <div class="divider"></div>
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <div class="about-img-placeholder">
+          <img src="profile.png" alt="吉間哲星 プロフィール写真" />
+        </div>
+        <div class="about-img-border"></div>
+      </div>
+      <div class="about-text">
+        <h2>吉間哲星</h2>
+        <p class="name-ruby">きちまてっせい</p>
+        <p>
+          西洋占星術鑑定士／キャリアカウンセリング<br />
+          ファイナンシャルプランナー／事業計画立案サポート
+        </p>
+        <p>
+          かつて、自ら起業した会社の倒産を経験し、多額の借金を抱えた時期がありました。
+          「この先どう生きていけばいいのか」という問いの中で出会ったのが、西洋占星術です。
+        </p>
+        <p>
+          現在は、西洋占星術とキャリアカウンセリングを掛け合わせ、仕事・人間関係・生き方に迷いを感じている方が、自分の軸を取り戻し、無理のない選択ができるようサポートしています。スピリチュアルに寄りすぎず、現実の暮らしや仕事に活かせる形で星のメッセージをお届けします。
+        </p>
+        <div class="about-tags">
+          <span class="tag">西洋占星術</span>
+          <span class="tag">キャリアカウンセリング</span>
+          <span class="tag">FP</span>
+          <span class="tag">事業計画</span>
+          <span class="tag">暮らしの整え</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Services ─── -->
+  <section class="services" id="services">
+    <p class="section-eyebrow">SERVICES</p>
+    <h2 class="section-title">提供している<span>サービス</span></h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-thumb">
+          <img src="service1.png" alt="仕事・才能特化鑑定" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <h3>仕事・才能特化鑑定<br><small style="font-size:.75rem;font-weight:300;">60分｜西洋占星術 × キャリア</small></h3>
+          <p>ホロスコープをもとに「仕事の適性」「才能の使い方」「迷いやすいポイント」を整理。初めての方はこちらがおすすめです。</p>
+          <p class="service-price">¥15,000</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-thumb">
+          <img src="service2.png" alt="人生・仕事の設計図鑑定" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <h3>人生・仕事の設計図鑑定<br><small style="font-size:.75rem;font-weight:300;">90分</small></h3>
+          <p>人生全体と仕事の流れを"設計図"として整理。自分のテーマ・軸・繰り返すパターンを俯瞰して見ていきます。</p>
+          <p class="service-price">¥22,000</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-thumb">
+          <img src="service3.png" alt="挫折させないマンツーマン占星術講座" loading="lazy" />
+        </div>
+        <div class="service-body">
+          <h3>挫折させないマンツーマン<br>占星術講座<br><small style="font-size:.75rem;font-weight:300;">はじめての西洋占星術</small></h3>
+          <p>星座・天体・ハウス・アスペクトの基礎から、自分のホロスコープの読み解き方まで。完全マンツーマンで丁寧にサポートします。</p>
+          <p class="service-price">90分 ¥25,000 / 120分 ¥35,000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Blog ─── -->
+  <section class="blog" id="blog">
+    <p class="section-eyebrow">BLOG</p>
+    <h2 class="section-title">占星術<span>メモ</span></h2>
+    <div class="divider"></div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <img src="blog1.png" alt="占星術鑑定" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">働き方占星術</p>
+          <h3>あなたの「MC（中天）」が示す天職とは？</h3>
+          <p class="blog-date">2026.04.01</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <img src="blog2.png" alt="占星術講座" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">占星術メモ</p>
+          <h3>木星期に独立する人が多い理由【ホロスコープ解説】</h3>
+          <p class="blog-date">2026.03.25</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=80" alt="月と星" loading="lazy" />
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">好きを仕事にする設計室</p>
+          <h3>副業から始める「好き」の仕事化｜3つのステップ</h3>
+          <p class="blog-date">2026.03.18</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA Banner ─── -->
+  <section class="cta-banner" id="contact">
+    <h2>あなたの星を、一緒に読み解きませんか</h2>
+    <p>「鑑定を受けるか迷っている」という段階でも大歓迎です。まずはお気軽にご相談ください。</p>
+      <a href="contact.html" class="btn btn-primary">お問い合わせはこちら</a>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <p class="footer-logo">吉間哲星</p>
+    <p class="footer-tagline">暮らしを整える星読み</p>
+    <nav class="footer-nav">
+      <a href="#about">プロフィール</a>
+      <a href="#services">サービス</a>
+      <a href="#blog">ブログ</a>
+      <a href="#contact">お問い合わせ</a>
+      <a href="https://www.kichimaastro.com/%E3%83%97%E3%83%A9%E3%82%A4%E3%83%90%E3%82%B7%E3%83%BC%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/" target="_blank">プライバシーポリシー</a>
+    </nav>
+    <p class="footer-copy">© 2026 吉間哲星. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ─── Chatbot ─── -->
+  <button id="chat-btn" aria-label="チャットを開く" title="チャットで相談する">
+    💬
+    <span id="chat-badge">1</span>
+  </button>
+
+  <div id="chat-window" role="dialog" aria-label="チャットボット">
+    <div class="chat-header">
+      <div class="chat-avatar">☽</div>
+      <div class="chat-header-info">
+        <h4>哲星AI相談室</h4>
+        <p class="chat-status">オンライン</p>
+      </div>
+      <button class="chat-close" id="chat-close" aria-label="閉じる">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-footer">
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="メッセージを入力..."
+        maxlength="200"
+        autocomplete="off"
+      />
+      <button id="chat-send" aria-label="送信">➤</button>
+    </div>
+  </div>
+
+  <script>
+    /* ─── Stars ─── */
+    (function() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 80; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2 + 1;
+        s.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${Math.random()*100}%; top:${Math.random()*100}%;
+          --d:${(Math.random()*3+2).toFixed(1)}s;
+          animation-delay:${(Math.random()*4).toFixed(1)}s;
+        `;
+        container.appendChild(s);
+      }
+    })();
+
+    /* ─── Chatbot ─── */
+    const btn      = document.getElementById('chat-btn');
+    const win      = document.getElementById('chat-window');
+    const closeBtn = document.getElementById('chat-close');
+    const messages = document.getElementById('chat-messages');
+    const input    = document.getElementById('chat-input');
+    const sendBtn  = document.getElementById('chat-send');
+    const badge    = document.getElementById('chat-badge');
+
+    let isOpen = false;
+
+    // ─── Knowledge base ───
+    const KB = [
+      {
+        keys: ['サービス', 'メニュー', '何が', 'どんな', '鑑定'],
+        reply: '以下の鑑定・講座をご提供しています：\n\n🔯 **仕事・才能特化鑑定**（60分）¥15,000\n🌙 **人生・仕事の設計図鑑定**（90分）¥22,000\n⭐ **人生設計フォローセッション**（月1回）¥15,000\n✨ **マンツーマン講座**（90分）¥25,000〜\n\n詳しくはサービスセクションをご覧ください！',
+        quick: ['料金を知りたい', '予約方法は？', '初めてならどれがいい？']
+      },
+      {
+        keys: ['料金', '価格', 'いくら', '費用', '値段'],
+        reply: '各サービスの料金です：\n\n・仕事・才能特化鑑定（60分）：¥15,000\n・人生・仕事の設計図鑑定（90分）：¥22,000\n・フォローセッション（月1回）：¥15,000/回\n・マンツーマン講座（90分）：¥25,000\n・マンツーマン講座（120分）：¥35,000\n・3回セット：¥75,000\n\n詳細はサービスページをご確認ください。',
+        quick: ['予約方法は？', 'どれから始めるべき？']
+      },
+      {
+        keys: ['予約', '申し込み', '申込', 'booking', '受付'],
+        reply: 'ご予約・お問い合わせはサイトのフォームよりお気軽にどうぞ。\n\n「鑑定を受けるか迷っている」「自分の相談内容で申し込んでいいのか」という段階でも歓迎しています。無理な勧誘は行っておりません 🌙',
+        quick: ['料金を知りたい', 'どれから始めるべき？']
+      },
+      {
+        keys: ['初めて', 'はじめて', '初心者', 'どれ', 'おすすめ'],
+        reply: '初めての方には **仕事・才能特化鑑定（60分 ¥15,000）** がおすすめです！\n\nホロスコープをもとに「仕事の適性」「才能の使い方」を整理する鑑定で、占星術の知識は不要です。まずここからスタートしてみてください ✨',
+        quick: ['予約方法は？', '料金を知りたい', 'オンラインですか？']
+      },
+      {
+        keys: ['オンライン', 'zoom', 'リモート', '対面', 'どこで'],
+        reply: 'すべての鑑定・講座はオンライン（Zoom）で行っています。全国どこからでもご参加いただけます 🌏',
+        quick: ['予約方法は？', '料金を知りたい']
+      },
+      {
+        keys: ['独立', '起業', '副業', '転職', 'キャリア', '仕事', '働き方'],
+        reply: '仕事・キャリアのご相談は大歓迎です！\n\nホロスコープから「自然に力を発揮しやすい役割」「無理をしやすい働き方の傾向」「評価されやすいポイント」などを読み解きます。転職・独立のタイミング判断にも活用できますよ 🔯',
+        quick: ['サービスを知りたい', '予約方法は？']
+      },
+      {
+        keys: ['講座', '学びたい', '勉強', '占星術を学ぶ'],
+        reply: '**マンツーマン講座（はじめての西洋占星術）** をご用意しています！\n\n星座・天体・ハウス・アスペクトの基礎から、自分のホロスコープの読み方まで、あなたのペースで丁寧にお伝えします。\n\n90分 ¥25,000 / 120分 ¥35,000（3回セット ¥75,000）',
+        quick: ['予約方法は？', '料金を知りたい']
+      },
+      {
+        keys: ['継続', 'フォロー', '継続セッション', 'サポート'],
+        reply: '**人生設計フォローセッション**（月1回 60分）もご提供しています。\n\n鑑定後の「どう活かせばいいか」という迷いを解消し、日常の選択に落とし込むための伴走セッションです。\n\n¥15,000／回（3〜6ヶ月継続）',
+        quick: ['サービスを知りたい', '予約方法は？']
+      },
+      {
+        keys: ['プロフィール', '吉間', '先生', 'どんな人'],
+        reply: '**吉間哲星（きちまてっせい）** と申します 🌙\n\n西洋占星術鑑定士・キャリアカウンセリング・FP・事業計画立案サポートを行っています。\n\n自ら起業した会社の倒産・多額の借金という経験から占星術と出会い、「星を使って人生を整える」ことをライフワークにしています。',
+        quick: ['サービスを知りたい', '予約方法は？']
+      },
+      {
+        keys: ['こんにちは', 'こんばんは', 'おはよう', 'はじめまして', 'hello', 'hi', 'よろしく'],
+        reply: 'こんにちは！哲星AI相談室へようこそ 🌙\n\n鑑定・講座・占星術に関するご質問にお答えします。何でもお気軽にどうぞ！',
+        quick: ['サービスを知りたい', '料金を知りたい', '初めてならどれがいい？']
+      },
+    ];
+
+    const FALLBACK = {
+      reply: 'ご質問ありがとうございます。\n\nより詳しいご相談はお問い合わせフォームよりお気軽にどうぞ。「迷っている」段階でも大歓迎です 🌙\n\n他にご質問はありますか？',
+      quick: ['サービスを知りたい', '料金を知りたい', '予約方法は？']
+    };
+
+    function findResponse(text) {
+      const t = text.toLowerCase();
+      for (const item of KB) {
+        if (item.keys.some(k => t.includes(k))) return item;
+      }
+      return FALLBACK;
+    }
+
+    function now() {
+      return new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function addMsg(text, type, quick = []) {
+      const div = document.createElement('div');
+      div.className = `msg ${type}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      // Render **bold** markers
+      bubble.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+      const time = document.createElement('div');
+      time.className = 'msg-time';
+      time.textContent = now();
+
+      div.appendChild(bubble);
+      div.appendChild(time);
+
+      if (quick.length && type === 'bot') {
+        const qr = document.createElement('div');
+        qr.className = 'quick-replies';
+        quick.forEach(label => {
+          const b = document.createElement('button');
+          b.className = 'quick-reply';
+          b.textContent = label;
+          b.onclick = () => {
+            qr.querySelectorAll('.quick-reply').forEach(el => el.remove());
+            sendMessage(label);
+          };
+          qr.appendChild(b);
+        });
+        div.appendChild(qr);
+      }
+
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addTyping() {
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.id = 'typing';
+      div.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function removeTyping() {
+      const el = document.getElementById('typing');
+      if (el) el.remove();
+    }
+
+    function sendMessage(text) {
+      if (!text.trim()) return;
+      addMsg(text, 'user');
+      input.value = '';
+      sendBtn.disabled = true;
+
+      setTimeout(() => {
+        addTyping();
+        const res = findResponse(text);
+        setTimeout(() => {
+          removeTyping();
+          addMsg(res.reply, 'bot', res.quick || []);
+          sendBtn.disabled = false;
+        }, 900 + Math.random() * 600);
+      }, 200);
+    }
+
+    function openChat() {
+      isOpen = true;
+      win.classList.add('open');
+      badge.style.display = 'none';
+      input.focus();
+
+      if (messages.children.length === 0) {
+        setTimeout(() => {
+          addMsg(
+            'はじめまして！哲星AI相談室です 🌙\n\n鑑定・講座・占星術に関するご質問にお答えします。「迷っている」段階でもお気軽にどうぞ！',
+            'bot',
+            ['サービスを知りたい', '料金を知りたい', '初めてならどれがいい？']
+          );
+        }, 300);
+      }
+    }
+
+    function closeChat() {
+      isOpen = false;
+      win.classList.remove('open');
+    }
+
+    btn.addEventListener('click', () => isOpen ? closeChat() : openChat());
+    closeBtn.addEventListener('click', closeChat);
+
+    sendBtn.addEventListener('click', () => sendMessage(input.value));
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(input.value);
+      }
+    });
+    input.addEventListener('input', () => {
+      sendBtn.disabled = !input.value.trim();
+    });
+    sendBtn.disabled = true;
+
+    // Close on outside click
+    document.addEventListener('click', e => {
+      if (isOpen && !win.contains(e.target) && e.target !== btn) {
+        closeChat();
+      }
+    });
+  </script>
+</body>
+</html>
